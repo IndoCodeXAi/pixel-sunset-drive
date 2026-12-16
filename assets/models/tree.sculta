@@ -1,0 +1,7 @@
+trunk = cyl(0.14, 0.9, segs=7)
+  | move(0, 0, 0.45)
+  | mat("bark", color=(0.478, 0.345, 0.235))
+c1 = icosphere(0.85, subdiv=1) | move(0, 0, 1.35) | mat("leaf", color=(0.376, 0.702, 0.310))
+c2 = icosphere(0.6, subdiv=1) | move(0.5, 0.15, 1.0) | mat("leaf", color=(0.376, 0.702, 0.310))
+c3 = icosphere(0.55, subdiv=1) | move(-0.45, -0.1, 1.05) | mat("leaf2", color=(0.427, 0.741, 0.329))
+tree = trunk | add(c1) | add(c2) | add(c3)

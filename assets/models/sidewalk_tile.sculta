@@ -1,0 +1,6 @@
+walk = box(4, 4, 0.12)
+  | move(0, 0, 0.06)
+  | mat("walk", color=(0.847, 0.816, 0.745))
+strip = box(4, 0.08, 0.14) | move(0, -1.9, 0.07) | mat("curb", color=(0.9, 0.88, 0.82))
+strip2 = box(4, 0.08, 0.14) | move(0, 1.9, 0.07) | mat("curb", color=(0.9, 0.88, 0.82))
+sidewalk = walk | add(strip) | add(strip2)

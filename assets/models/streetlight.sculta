@@ -1,0 +1,6 @@
+base = cyl(0.22, 0.15, segs=10) | move(0, 0, 0.075) | mat("metal", color=(0.427, 0.447, 0.478))
+pole = cyl(0.06, 2.8, segs=8) | move(0, 0, 1.4) | mat("metal", color=(0.427, 0.447, 0.478))
+arm = box(0.9, 0.09, 0.09) | move(0.4, 0, 2.78) | mat("metal", color=(0.427, 0.447, 0.478))
+head = box(0.55, 0.3, 0.16) | move(0.75, 0, 2.72) | mat("lamp", color=(1.0, 0.898, 0.596), emissive=(0.35, 0.22, 0.02))
+glow = icosphere(0.09, subdiv=1) | move(0.75, 0, 2.6) | mat("glow", color=(1.0, 0.925, 0.65), emissive=(0.4, 0.28, 0.05))
+streetlight = base | add(pole) | add(arm) | add(head) | add(glow)

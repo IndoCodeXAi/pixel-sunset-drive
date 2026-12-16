@@ -38,6 +38,7 @@ export function buildWorld(scene, models) {
   );
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
+  ground.visible = false;
   scene.add(ground);
 
   const CAR_TINTS = [
@@ -80,8 +81,7 @@ export function buildWorld(scene, models) {
 
   // 2b) marka jalan digambar langsung (hindari bug translasi add() pada GLB)
   const dashBase = new THREE.BoxGeometry(0.6, 0.02, 0.14);
-  const edgeBase = new THREE.BoxGeometry(4, 0.02, 0.1);
-  const dashGeos = [], edgeGeos = [];
+  const dashGeos = [];
   for (let i = 0; i < GRID; i++) {
     for (let j = 0; j < GRID; j++) {
       if (!isRoad(i, j)) continue;
@@ -93,18 +93,24 @@ export function buildWorld(scene, models) {
         else { g.rotateY(Math.PI / 2); g.translate(cx, 0.09, cz + off); }
         dashGeos.push(g);
       }
-      for (const off of [-1.85, 1.85]) {
-        const g = edgeBase.clone();
-        if (horizontal) g.translate(cx, 0.09, cz + off);
-        else { g.rotateY(Math.PI / 2); g.translate(cx + off, 0.09, cz); }
-        edgeGeos.push(g);
-      }
     }
   }
-  const dashes = new THREE.Mesh(mergeGeometries(dashGeos), new THREE.MeshLambertMaterial({ color: 0xfae08c }));
-  const edges = new THREE.Mesh(mergeGeometries(edgeGeos), new THREE.MeshLambertMaterial({ color: 0xd9d9d4 }));
-  dashes.castShadow = edges.castShadow = false;
-  scene.add(dashes); scene.add(edges);
+  const dashMat = new THREE.MeshLambertMaterial({ color: 0xfae08c });
+  for (const g of dashGeos) { const m = new THREE.Mesh(g, dashMat); m.castShadow = false; scene.add(m); }
+
+  // 2c) rumput per-blok: tutup interior blok agar selalu hijau subur
+  const grassGeos = [];
+  const grassBase = new THREE.BoxGeometry(CELL, 0.06, CELL);
+  for (let i = 0; i < GRID; i++) {
+    for (let j = 0; j < GRID; j++) {
+      if (isRoad(i, j) || isSidewalk(i, j)) continue;
+      const gx = i * CELL + CELL / 2, gz = j * CELL + CELL / 2;
+      grassGeos.push(grassBase.clone().translate(gx, 0.03, gz));
+    }
+  }
+  const grass = new THREE.Mesh(mergeGeometries(grassGeos), new THREE.MeshLambertMaterial({ color: 0x5fae45 }));
+  grass.receiveShadow = true;
+  scene.add(grass);
 
   // 3) blok perumahan: antar garis jalan
   const variants = [
